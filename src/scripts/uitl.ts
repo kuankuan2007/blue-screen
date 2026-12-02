@@ -1,4 +1,4 @@
-import Color,{type ColorInstance} from 'color';
+import Color, { type ColorInstance } from 'color';
 
 export function getVisibleColor(bgColor: ColorInstance | string) {
   if (typeof bgColor === 'string') {

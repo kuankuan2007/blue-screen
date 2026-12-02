@@ -17,7 +17,8 @@
     <k-icon :id="onEdit ? 'save' : 'edit'" />
   </div>
 </template>
-<script setup lang="ts">import KIcon from './icon.vue';
+<script setup lang="ts">
+import KIcon from './icon.vue';
 const value = defineModel({
   required: true,
   type: String,

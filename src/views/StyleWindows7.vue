@@ -24,7 +24,6 @@
   </div>
 </template>
 <script setup lang="ts">
-
 import kCanEdit from '@/components/canEdit.vue';
 import KMultiLineText from '@/components/multiLineText.vue';
 import QRCode from 'qrcode';
@@ -66,8 +65,8 @@ onMounted(() => {
   & > div {
     position: relative;
   }
-  &:deep(*){
-    font-family: 'fixedsys', "Microsoft YaHei", sans-serif;
+  &:deep(*) {
+    font-family: 'fixedsys', 'Microsoft YaHei', sans-serif;
   }
 }
 </style>

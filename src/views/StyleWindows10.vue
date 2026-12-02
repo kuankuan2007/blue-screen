@@ -1,19 +1,19 @@
 <template>
-    <div class="top">
-      <p class="cry">:(</p>
-      <k-multi-line-text class="tip" v-model="pageData.tip" />
-      <div class="paragraph complete">
-        <k-can-edit v-model="pageData.complete" />
-        <div>{{ pageData.complete }}</div>
-      </div>
-      <div class="more-info">
+  <div class="top">
+    <p class="cry">:(</p>
+    <k-multi-line-text class="tip" v-model="pageData.tip" />
+    <div class="paragraph complete">
+      <k-can-edit v-model="pageData.complete" />
+      <div>{{ pageData.complete }}</div>
+    </div>
+    <div class="more-info">
       <div class="qrcode">
         <k-can-edit v-model="pageData.qrCode" />
         <img :src="qrcodeData" alt="qrcode" />
       </div>
-        <k-multi-line-text class="connetc-info" v-model="pageData.connectInfo" />
-      </div>
+      <k-multi-line-text class="connetc-info" v-model="pageData.connectInfo" />
     </div>
+  </div>
 </template>
 <script setup lang="ts">
 import { decodePageData } from '@/scripts/uitl';
@@ -22,9 +22,7 @@ import kCanEdit from '@/components/canEdit.vue';
 import KMultiLineText from '@/components/multiLineText.vue';
 import QRCode from 'qrcode';
 
-const props=defineProps<{ bgColor: string; fontColor: string , pageDataFromUrl?: string}>();
-
-
+const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
 
 const pageData = reactive({
   tip: "Your device ran into a problem and needs to restart.\nWe're just collecting some error info, then we'll restart for you.",
@@ -52,7 +50,6 @@ onMounted(() => {
     decodePageData(pageData, props.pageDataFromUrl);
   }
 });
-
 </script>
 <style scoped lang="scss">
 .top {
@@ -91,7 +88,7 @@ onMounted(() => {
       height: 10em;
       position: relative;
       flex: auto 0 0;
-      img{
+      img {
         display: block;
         width: 100%;
         height: 100%;

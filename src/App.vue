@@ -25,7 +25,7 @@ import { RouterView } from 'vue-router';
 import Color from 'color';
 import KMenu from './components/menu.vue';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
-import { getVisibleColor ,copyText} from './scripts/uitl';
+import { getVisibleColor, copyText } from './scripts/uitl';
 import { router } from './router';
 import { showInfo } from '@/scripts/info';
 import { useI18n } from 'vue-i18n';

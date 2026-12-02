@@ -26,8 +26,7 @@ import kCanEdit from '@/components/canEdit.vue';
 import KMultiLineText from '@/components/multiLineText.vue';
 import QRCode from 'qrcode';
 
-const props=defineProps<{ bgColor: string; fontColor: string , pageDataFromUrl?: string}>();
-
+const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
 
 const pageData = reactive({
   tip: 'Your device ran into a problem and needs to restart.',
