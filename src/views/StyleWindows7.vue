@@ -1,24 +1,24 @@
 <template>
   <div class="top">
     <div class="tip">
-      <k-can-edit v-model="pageData.tip" />
+      <k-can-edit v-model="pageData.tip" button-at="left" />
       <div>{{ pageData.tip }}</div>
     </div>
     <div class="tip2">
-      <k-can-edit v-model="pageData.tip2" />
+      <k-can-edit v-model="pageData.tip2" button-at="left" />
       <div>{{ pageData.tip2 }}</div>
     </div>
 
     <div class="steps">
-      <k-can-edit v-model="pageData.steps" />
+      <k-can-edit v-model="pageData.steps" button-at="left" />
       <div>{{ pageData.steps }}</div>
     </div>
     <div class="technical-info-tip">
-      <k-can-edit v-model="pageData.technicalInfoTip" />
+      <k-can-edit v-model="pageData.technicalInfoTip" button-at="left" />
       <div>{{ pageData.technicalInfoTip }}</div>
     </div>
     <div class="technical-information">
-      <k-can-edit v-model="pageData.technicalInformation" />
+      <k-can-edit v-model="pageData.technicalInformation" button-at="left" />
       <div>{{ pageData.technicalInformation }}</div>
     </div>
   </div>

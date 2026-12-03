@@ -25,7 +25,7 @@ const value = defineModel({
 });
 const props = withDefaults(
   defineProps<{
-    buttonAt?: 'top-right' | 'right';
+    buttonAt?: 'top-right' | 'right' | 'left' | 'top-left';
   }>(),
   {
     buttonAt: 'top-right',
@@ -46,10 +46,9 @@ textarea {
   position: absolute;
   inset: 0;
   resize: none;
-  border: var(--font-color) solid 0.1em;
-  outline: none;
+  outline: var(--font-color) solid 1px;
   background-color: var(--bg);
-  font-size: 0.8em;
+  font-size: 0.9em;
   opacity: 0;
   user-select: none;
   pointer-events: none;
@@ -65,7 +64,7 @@ textarea {
 }
 .menu {
   position: absolute;
-
+  font-size: min(1.8vw, 1.8vh, 1em);
   border: var(--font-color) solid 0.1em;
   transition: 0.3s;
   padding: 0.5em;
@@ -86,6 +85,19 @@ textarea {
   }
   &.at-right {
     left: 100%;
+    top: 50%;
+    margin-left: 0.5em;
+    transform: translate(0, -50%);
+  }
+  &.at-left {
+    right: 100%;
+    top: 50%;
+    margin-right: 0.5em;
+    transform: translate(0, -50%);
+  }
+  &.at-top-left {
+    bottom: 100%;
+    left: 0;
   }
 }
 </style>

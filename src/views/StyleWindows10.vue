@@ -1,17 +1,20 @@
 <template>
   <div class="top">
-    <p class="cry">:(</p>
+    <div class="cry">
+      <k-can-edit v-model="pageData.cry" button-at="left" />
+      <div>{{ pageData.cry }}</div>
+    </div>
     <k-multi-line-text class="tip" v-model="pageData.tip" />
     <div class="paragraph complete">
-      <k-can-edit v-model="pageData.complete" />
+      <k-can-edit v-model="pageData.complete" button-at="left" />
       <div>{{ pageData.complete }}</div>
     </div>
     <div class="more-info">
       <div class="qrcode">
-        <k-can-edit v-model="pageData.qrCode" />
+        <k-can-edit v-model="pageData.qrCode" button-at="left" />
         <img :src="qrcodeData" alt="qrcode" />
       </div>
-      <k-multi-line-text class="connetc-info" v-model="pageData.connectInfo" />
+      <k-multi-line-text class="connetc-info" v-model="pageData.connectInfo" button-at="right" />
     </div>
   </div>
 </template>
@@ -25,6 +28,7 @@ import QRCode from 'qrcode';
 const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
 
 const pageData = reactive({
+  cry: ':(',
   tip: "Your device ran into a problem and needs to restart.\nWe're just collecting some error info, then we'll restart for you.",
   complete: '24% complete',
   qrCode: 'https://kuankuan.site/',
@@ -59,6 +63,7 @@ onMounted(() => {
   .cry {
     margin: 0;
     font-size: min(20vh, 16vw);
+    position: relative;
   }
 
   .tip {

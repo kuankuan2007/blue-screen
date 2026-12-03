@@ -10,7 +10,7 @@
     </div>
 
     <div class="stop-code">
-      <k-can-edit v-model="pageData.stopCode" button-at="right" />
+      <k-can-edit v-model="pageData.stopCode" button-at="top-left" />
       <div>{{ pageData.stopCode }}</div>
     </div>
     <div class="what-failed">
