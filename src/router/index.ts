@@ -7,27 +7,52 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/windows11',
     component: () => import('@/views/StyleWindows11.vue'),
-    meta: { title: 'Windows 11', isStyleView: true, bgColor: colors.windowsInsider.value },
+    meta: {
+      title: 'Windows 11',
+      isStyleView: true,
+      bgColor: colors.windowsInsider.value,
+      contentFont: 'microsoftYahei',
+    },
   },
-    {
+  {
     path: '/windows10',
     component: () => import('@/views/StyleWindows10.vue'),
-    meta: { title: 'Windows 10', isStyleView: true, bgColor: colors.windowsNow.value },
+    meta: {
+      title: 'Windows 10',
+      isStyleView: true,
+      bgColor: colors.windowsNow.value,
+      contentFont: 'microsoftYahei',
+    },
   },
   {
     path: '/windows7',
     component: () => import('@/views/StyleWindows7.vue'),
-    meta: { title: 'Windows 7', isStyleView: true, bgColor: colors.windows7.value },
+    meta: {
+      title: 'Windows 7',
+      isStyleView: true,
+      bgColor: colors.windows7.value,
+      contentFont: 'customWindows7Like',
+    },
   },
   {
     path: '/windows95',
     component: () => import('@/views/StyleWindows95.vue'),
-    meta: { title: 'Windows 95', isStyleView: true, bgColor: colors.windowsOld.value },
+    meta: {
+      title: 'Windows 95',
+      isStyleView: true,
+      bgColor: colors.windowsOld.value,
+      contentFont: 'ibmVga16px',
+    },
   },
   {
     path: '/windows3',
     component: () => import('@/views/StyleWindows3.vue'),
-    meta: { title: 'Windows 3', isStyleView: true, bgColor: colors.windowsOld.value },
+    meta: {
+      title: 'Windows 3',
+      isStyleView: true,
+      bgColor: colors.windowsOld.value,
+      contentFont: 'ibmVga16px',
+    },
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

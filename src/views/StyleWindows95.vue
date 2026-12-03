@@ -59,9 +59,6 @@ onMounted(() => {
   & > div {
     position: relative;
   }
-  &:deep(*) {
-    font-family: 'IBM VGA', 'Microsoft YaHei', sans-serif;
-  }
   .title-text {
     background-color: var(--font-color);
     color: var(--bg);

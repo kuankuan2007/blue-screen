@@ -27,6 +27,10 @@
     "editFgColor": {
       "en-us": "Edit the Foreground Color",
       "zh-cn": "编辑前景色"
+    },
+    "editFont": {
+      "en-us": "Edit the Font",
+      "zh-cn": "编辑字体"
     }
   },
   "button": {
@@ -77,6 +81,42 @@
     "white": {
       "zh-cn": "白色",
       "en-us": "White"
+    }
+  },
+  "font": {
+    "microsoftYahei": {
+      "zh-cn": "微软雅黑",
+      "en-us": "Microsoft YaHei"
+    },
+    "fixedsys": {
+      "zh-cn": "Fixedsys",
+      "en-us": "Fixedsys"
+    },
+    "ibmVga16px": {
+      "zh-cn": "IBM VGA 16px",
+      "en-us": "IBM VGA 16px"
+    },
+    "lucidaConsole": {
+      "zh-cn": "Lucida Console",
+      "en-us": "Lucida Console"
+    },
+    "customWindows7Like": {
+      "zh-cn": "Win7蓝屏像素字体 from BV1StHZexEHC",
+      "en-us": "Custom Windows 7 Pixel Font"
+    },
+    "unset": {
+      "zh-cn": "未设置",
+      "en-us": "Unset"
+    }
+  },
+  "ui": {
+    "chooseFont": {
+      "zh-cn": "选择字体",
+      "en-us": "Choose Font"
+    },
+    "multi-line-text-edit-tip": {
+      "zh-cn": "输入两次换行以创建新段落",
+      "en-us": "Enter two blank lines to create a new paragraph."
     }
   }
 }

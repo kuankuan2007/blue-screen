@@ -33,6 +33,10 @@
               <p class="icon"><k-icon id="share" /></p>
               <p class="text">{{ $t('menu.shareLink') }}</p>
             </li>
+            <li @click="fontDialog?.open()">
+              <p class="icon"><k-icon id="font" /></p>
+              <p class="text">{{ $t('menu.editFont') }}</p>
+            </li>
             <li @click="bgColorSetDialog?.open()">
               <p class="icon"><k-icon id="background-color" /></p>
               <p class="text">{{ $t('menu.editBgColor') }}</p>
@@ -93,11 +97,16 @@
     ]"
   />
   <k-language-dialog ref="languageDialog" />
+  <k-font-dialog
+    v-model="contentFont"
+    ref="fontDialog"
+  />
 </template>
 <script setup lang="ts">
 import KIcon from './icon.vue';
 import KColorSetDialog from './colorSetDialog.vue';
 import KLanguageDialog from './languageDialog.vue';
+import KFontDialog from './KFontDialog.vue';
 import { getVisibleColor } from '@/scripts/uitl';
 import KCheckBox from './checkBox.vue';
 import { RouterLink } from 'vue-router';
@@ -172,6 +181,8 @@ function screenCapture() {
 const bgColorSetDialog = useTemplateRef('bgColorSetDialog');
 const fontColorSetDialog = useTemplateRef('fontColorSetDialog');
 const languageDialog = useTemplateRef('languageDialog');
+const fontDialog = useTemplateRef('fontDialog');
+
 const bgColor = defineModel('bgColor', {
   type: String,
   required: true,
@@ -180,6 +191,12 @@ const fontColor = defineModel('fontColor', {
   type: String,
   required: true,
 });
+
+const contentFont = defineModel('contentFont', {
+  type: String,
+  required: true,
+});
+
 watchEffect(() => {
   bgColor.value;
   if (autoFontColor.value) {

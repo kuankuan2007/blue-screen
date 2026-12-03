@@ -12,3 +12,17 @@
     url('../assets/fonts/ibm-vga-16px/ibm-vga-16px.woff') format('woff'),
     url('../assets/fonts/ibm-vga-16px/ibm-vga-16px.ttf') format('truetype');
 }
+@font-face {
+  font-family: 'Lucida Console';
+  src:
+    url('../assets/fonts/lucida-console/LucidaConsole.woff2') format('woff2'),
+    url('../assets/fonts/lucida-console/LucidaConsole.woff') format('woff'),
+    url('../assets/fonts/lucida-console/LucidaConsole.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'custom-windows7-like-bvid-BV1StHZexEHC';
+  src:
+    url('../assets/fonts/windows7-custom-like/windows7-custom-like.woff2') format('woff2'),
+    url('../assets/fonts/windows7-custom-like/windows7-custom-like.woff') format('woff'),
+    url('../assets/fonts/windows7-custom-like/windows7-custom-like.ttf') format('truetype');
+}

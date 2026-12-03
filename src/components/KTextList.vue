@@ -1,10 +1,10 @@
 <template>
   <div class="text-list">
-    <k-can-edit v-model="value" button-at="left" />
     <div v-for="i of value.split('\n\n')" :key="i" class="list-item">
       <div class="list-marker">*</div>
       <div class="list-content">{{ i }}</div>
     </div>
+    <k-can-edit v-model="value" :button-at="buttonAt" tip="ui.multi-line-text-edit-tip" />
   </div>
 </template>
 <script setup lang="ts">
@@ -21,8 +21,10 @@ const value = defineModel({
 });
 </script>
 <style scoped lang="scss">
-.text-list {
+.text-list{
   position: relative;
+  display: flex;
+  flex-direction: column;
   .list-item {
     display: flex;
     justify-content: flex-start;

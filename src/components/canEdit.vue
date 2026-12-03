@@ -7,6 +7,16 @@
     }"
   ></textarea>
   <div
+    v-if="props.tip"
+    class="tip"
+    :class="{
+      'can-edit': onEdit,
+      'hide-menu': hideMenu,
+    }"
+  >
+    {{ $t(props.tip) }}
+  </div>
+  <div
     class="menu"
     :class="{
       'hide-menu': hideMenu,
@@ -26,6 +36,7 @@ const value = defineModel({
 const props = withDefaults(
   defineProps<{
     buttonAt?: 'top-right' | 'right' | 'left' | 'top-left';
+    tip?: string;
   }>(),
   {
     buttonAt: 'top-right',
@@ -52,6 +63,28 @@ textarea {
   opacity: 0;
   user-select: none;
   pointer-events: none;
+  &.can-edit {
+    opacity: 1;
+    user-select: auto;
+    pointer-events: auto;
+  }
+  &.hide-menu {
+    opacity: 0;
+    transition: 0;
+  }
+}
+.tip {
+  position: absolute;
+  bottom: 100%;
+  font-size: 0.8em;
+  width: 100%;
+  margin-bottom: 1px;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  outline: var(--font-color) solid 1px;
+  background-color: var(--font-color);
+  color: var(--bg);
   &.can-edit {
     opacity: 1;
     user-select: auto;

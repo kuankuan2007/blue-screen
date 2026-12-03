@@ -4,19 +4,22 @@
     :style="{
       '--bg': bgColor,
       '--font-color': fontColor,
+      '--content-font': fonts[contentFont as keyof typeof fonts]?.value || 'unset',
     }"
   >
     <router-view
       :bg-color="bgColor"
       :font-color="fontColor"
-      ref="mainBox"
       :page-data-from-url="pageDataFromUrl"
+      ref="mainBox"
+      class="main-box"
     />
   </div>
   <k-menu
     v-model:bg-color="bgColor"
     v-model:font-color="fontColor"
     :auto-font-color="autoFontColor"
+    v-model:content-font="contentFont"
     @copy-link="copyLinks"
   />
 </template>
@@ -28,55 +31,59 @@ import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from
 import { getVisibleColor, copyText } from './scripts/uitl';
 import { router } from './router';
 import { showInfo } from '@/scripts/info';
-import { useI18n } from 'vue-i18n';
+import i18nInstance from '@/i18n/index';
+import fonts from './scripts/fonts';
 
 const bgColor = ref('#0177d7');
 const fontColor = ref('#ffffff');
 const autoFontColor = ref(true);
 const pageDataFromUrl = ref('');
-const { t } = useI18n();
+const contentFont = ref("unset");
 
-router.afterEach((to, from) => {
-  decodeUrl();
-  if (to.meta?.bgColor) {
-    bgColor.value = to.meta.bgColor as string;
+function trySet<T>(refValue: Ref<T>, newValues: T[]): boolean {
+  for (const newValue of newValues) {
+    if (newValue !== undefined) {
+      try {
+        refValue.value = newValue;
+        return true;
+      } catch {
+        console.log(`Failed to set value: ${newValue}`);
+      }
+    }
   }
+  return false;
+}
+
+router.afterEach((to) => {
+  const decodeResult = decodeUrl();
+  const formMeta = to.meta ? {
+    bgColor: to.meta.bgColor as string,
+    contentFont: to.meta.contentFont as string,
+  } : {};
+  trySet(bgColor, [decodeResult.bgColor, formMeta.bgColor]);
+  trySet(contentFont, [decodeResult.contentFont, formMeta.contentFont]);
+
+  trySet(fontColor, [decodeResult.fontColor]);
+  trySet(autoFontColor, [decodeResult.autoFontColor]);
+  trySet(pageDataFromUrl, [decodeResult.pageDataFromUrl]);
 });
 
-function decodeUrl() {
+function decodeUrl(): {
+  bgColor?: string;
+  fontColor?: string;
+  autoFontColor?: boolean;
+  contentFont?: string;
+  pageDataFromUrl?: string;
+} {
   const nowUrl = new URL(window.location.href);
-  if (nowUrl.searchParams.get('b')) {
-    const oldValue = bgColor.value;
-    try {
-      bgColor.value = `${nowUrl.searchParams.get('b')}`;
-    } catch {
-      bgColor.value = oldValue;
-    }
-  }
-  if (nowUrl.searchParams.get('f')) {
-    const oldValue = fontColor.value;
-    try {
-      fontColor.value = `${nowUrl.searchParams.get('f')}`;
-    } catch {
-      fontColor.value = oldValue;
-    }
-  }
-  if (nowUrl.searchParams.get('a')) {
-    try {
-      autoFontColor.value = `${nowUrl.searchParams.get('a')}` === 'true';
-    } catch {
-      autoFontColor.value = true;
-    }
-  }
-  if (nowUrl.searchParams.get('d')) {
-    try {
-      pageDataFromUrl.value = decompressFromEncodedURIComponent(nowUrl.searchParams.get('d') || '');
-    } catch {
-      pageDataFromUrl.value = '';
-    }
-  } else {
-    pageDataFromUrl.value = '';
-  }
+  const contentFont = nowUrl.searchParams.get('c');
+  return {
+    bgColor: nowUrl.searchParams.get('b') || void 0,
+    fontColor: nowUrl.searchParams.get('f') || void 0,
+    autoFontColor: nowUrl.searchParams.get('a') === 'true' || void 0,
+    contentFont: contentFont && contentFont in fonts ? contentFont : void 0,
+    pageDataFromUrl: decompressFromEncodedURIComponent(nowUrl.searchParams.get('d') || ''),
+  };
 }
 onMounted(() => {
   decodeUrl();
@@ -90,6 +97,7 @@ function copyLinks() {
     target.searchParams.set('a', 'false');
     target.searchParams.set('f', encodeURI(Color(fontColor.value).hex()));
   }
+  target.searchParams.set('c', encodeURI(contentFont.value));
   target.searchParams.set('b', encodeURI(Color(bgColor.value).hex()));
   target.searchParams.set(
     'd',
@@ -97,7 +105,7 @@ function copyLinks() {
     compressToEncodedURIComponent(JSON.stringify(window.pageData || {}))
   );
   copyText(target.href);
-  showInfo(t('message.linkCopied'));
+  showInfo(i18nInstance.t('message.linkCopied'));
 }
 </script>
 <style scoped lang="scss">
@@ -111,6 +119,7 @@ function copyLinks() {
   &:deep(*),
   .menu-box:deep(*) {
     color: var(--font-color);
+    font-family: var(--content-font);
   }
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <p v-for="i of value.split('\n')">{{ i }}</p>
-    <k-can-edit v-model="value" :button-at="buttonAt" />
+  <div class="multi-line-text">
+    <div class="paragraph" v-for="i of value.split('\n\n')" :key="i">{{ i }}</div>
+    <k-can-edit v-model="value" :button-at="buttonAt" tip="ui.multi-line-text-edit-tip" />
   </div>
 </template>
 <script setup lang="ts">
@@ -18,7 +18,12 @@ const value = defineModel({
 });
 </script>
 <style scoped lang="scss">
-div {
+.multi-line-text {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  .paragraph {
+    white-space: pre-wrap;
+  }
 }
 </style>

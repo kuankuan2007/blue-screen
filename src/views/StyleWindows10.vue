@@ -33,7 +33,7 @@ const pageData = reactive({
   complete: '24% complete',
   qrCode: 'https://kuankuan.site/',
   connectInfo:
-    'For more information ablout this issue and possible fixes, visit https://kuankuan.site/\n\n\nIf you call a support person, give them this info:\nStop code: KFC_ERROR',
+    'For more information ablout this issue and possible fixes, visit https://kuankuan.site/\n\n\n\n\n\nIf you call a support person, give them this info:\n\nStop code: KFC_ERROR',
 });
 const qrcodeData = ref('');
 
