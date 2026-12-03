@@ -58,6 +58,10 @@
       "zh-cn": "Windows 古早蓝色",
       "en-us": "Windows Classic Blue"
     },
+    "windows7": {
+      "zh-cn": "Windows 7 蓝色",
+      "en-us": "Windows 7 Blue"
+    },
     "windowsDefault": {
       "zh-cn": "Windows 默认蓝色",
       "en-us": "Windows Default Blue"

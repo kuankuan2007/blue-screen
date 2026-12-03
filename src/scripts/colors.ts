@@ -7,9 +7,13 @@ const colors = {
     name: 'color.windowsInsider',
     value: '#246F24',
   },
+  windows7: {
+    name: 'color.windows7',
+    value: '#000080',
+  },
   windowsOld: {
     name: 'color.windowsOld',
-    value: '#0028D2',
+    value: '#0000AA',
   },
 };
 export default colors;

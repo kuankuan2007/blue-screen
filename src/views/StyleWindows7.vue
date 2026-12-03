@@ -56,7 +56,7 @@ onMounted(() => {
   justify-content: start;
   align-items: start;
   font-size: max(2vw, 2vh);
-  padding: 2em;
+  padding: 2.5em;
   height: 100%;
   width: 100%;
   box-sizing: border-box;
@@ -66,6 +66,7 @@ onMounted(() => {
     position: relative;
   }
   &:deep(*) {
+    font-weight: lighter;
     font-family: 'fixedsys', 'Microsoft YaHei', sans-serif;
   }
 }

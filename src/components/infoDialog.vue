@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import KDialog from './dialog.vue';
 import KIcon from './icon.vue';
-import { i18n } from '@/i18n';
+import i18nInstance from '@/i18n';
 const dialog = useTemplateRef('dialog');
 
 const props = withDefaults(
@@ -37,7 +37,7 @@ const props = withDefaults(
     buttons: () => [
       {
         id: 'OK',
-        content: i18n.global.t('button.ok'),
+        content: i18nInstance.t('button.ok'),
       },
     ],
   }

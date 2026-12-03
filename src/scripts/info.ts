@@ -1,9 +1,9 @@
 import KInfoDialog from '@/components/infoDialog.vue';
-import { i18n } from '@/i18n';
+import i18nInstance from '@/i18n';
 
 export function showInfoDialog(
   content: string,
-  title: string = i18n.global.t('message.info'),
+  title: string = i18nInstance.t('message.info'),
   icon: string = 'info',
   canCancel: boolean = true
 ) {

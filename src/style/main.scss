@@ -1,0 +1,11 @@
+@use './fontface.scss' as *;
+@use '../assets/fontello/font-defines.scss' as *;
+body,
+html {
+  margin: 0;
+  padding: 0;
+}
+* {
+  font-family: 'Microsoft YaHei', Arial, Helvetica, sans-serif;
+}
+

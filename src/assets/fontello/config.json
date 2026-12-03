@@ -221,6 +221,13 @@
       "css": "language",
       "code": 59405,
       "src": "entypo"
+    },
+    {
+      "uid": "f9cbf7508cd04145ade2800169959eef",
+      "css": "font",
+      "code": 59406,
+      "src": "fontawesome"
     }
-  ]
+  ],
+  "k-id": 1796300945
 }

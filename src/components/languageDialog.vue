@@ -6,12 +6,12 @@
       <div class="title">Choose your language</div>
       <ul class="language-list">
         <li
-          v-for="item in languageList"
+          v-for="item in i18nInstance.languageList"
           :key="item.id"
           :class="{
-            active: item.id === localSettingLanguage,
+            active: item.id === languageValue,
           }"
-          @click="localSettingLanguage = item.id"
+          @click="languageValue = item.id"
         >
           {{ item.name }}
         </li>
@@ -22,15 +22,23 @@
 <script setup lang="ts">
 import KDialog from './dialog.vue';
 import KIcon from './icon.vue';
-import { languageList, localSettingLanguage } from '@/i18n';
+import i18nInstance from '@/i18n/index';
 const dialog = useTemplateRef('dialog');
-
 function open() {
   dialog.value?.open();
 }
 function close() {
   dialog.value?.close();
 }
+
+const languageValue = computed({
+  get: () => {
+    return i18nInstance.settingLanguage.value
+  }, set: (value) => {
+    i18nInstance.language.value = value
+  }
+})
+
 defineExpose({
   open,
 });

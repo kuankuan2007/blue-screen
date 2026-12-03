@@ -9,7 +9,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import postcssPresetEnv from 'postcss-preset-env';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
-import VitePluginKI18nConfigLoad from './vite-plugin/ki18nConfigLoad.js';
+import VitePluginKI18nConfigLoad from '@kuankuan/assist-2026/plugins/ki18nConfigLoad';
 
 // https://vitejs.dev/config/
 export default defineConfig({

@@ -5,19 +5,29 @@ import colors from '@/scripts/colors';
 export const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/windows10' },
   {
+    path: '/windows11',
+    component: () => import('@/views/StyleWindows11.vue'),
+    meta: { title: 'Windows 11', isStyleView: true, bgColor: colors.windowsInsider.value },
+  },
+    {
     path: '/windows10',
     component: () => import('@/views/StyleWindows10.vue'),
     meta: { title: 'Windows 10', isStyleView: true, bgColor: colors.windowsNow.value },
   },
   {
-    path: '/windows11',
-    component: () => import('@/views/StyleWindows11.vue'),
-    meta: { title: 'Windows 11', isStyleView: true, bgColor: colors.windowsInsider.value },
-  },
-  {
     path: '/windows7',
     component: () => import('@/views/StyleWindows7.vue'),
-    meta: { title: 'Windows 7', isStyleView: true, bgColor: colors.windowsOld.value },
+    meta: { title: 'Windows 7', isStyleView: true, bgColor: colors.windows7.value },
+  },
+  {
+    path: '/windows95',
+    component: () => import('@/views/StyleWindows95.vue'),
+    meta: { title: 'Windows 95', isStyleView: true, bgColor: colors.windowsOld.value },
+  },
+  {
+    path: '/windows3',
+    component: () => import('@/views/StyleWindows3.vue'),
+    meta: { title: 'Windows 3', isStyleView: true, bgColor: colors.windowsOld.value },
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
