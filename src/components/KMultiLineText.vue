@@ -8,7 +8,7 @@
 <script setup lang="ts">
 import KCanEdit from '@/components/KCanEdit.vue';
 const props = withDefaults(
-  defineProps<{ buttonAt?: 'top-right' | 'right' | 'left' | 'top-left' }>(),
+  defineProps<{ buttonAt?: 'top-right' | 'right' | 'left' | 'top-left' | 'bottom' | 'top' }>(),
   {
     buttonAt: 'left',
   }

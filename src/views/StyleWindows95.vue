@@ -5,15 +5,11 @@
     </k-can-edit>
 
     <div class="content">
-      <k-can-edit v-model="pageData.tip" button-at="left" class="bsod-tip">
-        <div>{{ pageData.tip }}</div>
-      </k-can-edit>
+      <k-can-edit v-model="pageData.tip" button-at="left" class="bsod-tip" />
 
       <k-text-list v-model="pageData.steps" button-at="left" />
     </div>
-    <k-can-edit class="continue" v-model="pageData.continue" button-at="left">
-      <div>{{ pageData.continue }}</div>
-    </k-can-edit>
+    <k-can-edit class="continue" v-model="pageData.continue" button-at="left" />
   </div>
 </template>
 <script setup lang="ts">

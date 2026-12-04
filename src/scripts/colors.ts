@@ -6,6 +6,9 @@ const colors = {
   windowsInsider: {
     name: 'color.windowsInsider',
     value: '#246F24',
+  },windowsLonghorn: {
+    name: 'color.windowsLonghorn',
+    value: '#A70101',
   },
   windows7: {
     name: 'color.windows7',

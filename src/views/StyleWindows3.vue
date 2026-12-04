@@ -5,10 +5,7 @@
     </k-can-edit>
 
     <div class="content">
-
-      <k-can-edit v-model="pageData.tip" button-at="left" class="bsod-tip">
-        <div>{{ pageData.tip }}</div>
-      </k-can-edit>
+      <k-can-edit v-model="pageData.tip" button-at="left" class="bsod-tip" />
 
       <k-text-list v-model="pageData.steps" button-at="left" />
     </div>

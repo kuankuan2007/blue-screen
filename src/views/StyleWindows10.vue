@@ -1,12 +1,8 @@
 <template>
   <div class="top">
-    <k-can-edit v-model="pageData.cry" button-at="left" class="cry">
-      <div>{{ pageData.cry }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.cry" button-at="left" class="cry"/>
     <k-multi-line-text class="bsod-tip" v-model="pageData.tip" />
-    <k-can-edit v-model="pageData.complete" button-at="left" class="complete paragraph">
-      <div>{{ pageData.complete }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.complete" button-at="left" class="complete paragraph"/>
     <div class="more-info">
       <k-can-edit v-model="pageData.qrCode" button-at="left" class="qrcode">
         <img :src="qrcodeData" alt="qrcode" />
@@ -56,7 +52,6 @@ onMounted(() => {
 .top {
   padding: 10em;
   font-size: min(1.8vw, 1.8vh);
-  width: 100%;
   .cry {
     margin: 0;
     font-size: min(20vh, 16vw);

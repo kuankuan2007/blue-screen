@@ -81,6 +81,10 @@
     "white": {
       "zh-cn": "白色",
       "en-us": "White"
+    },
+    "windowsLonghorn": {
+      "zh-cn": "Windows Longhorn 红色",
+      "en-us": "Windows Longhorn Red"
     }
   },
   "font": {

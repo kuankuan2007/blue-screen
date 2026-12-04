@@ -1,20 +1,12 @@
 <template>
   <div class="top">
-    <k-can-edit v-model="pageData.tip" button-at="right" class="bsod-tip">
-      <div>{{ pageData.tip }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.tip" button-at="right" class="bsod-tip"/>
 
-    <k-can-edit v-model="pageData.complete" button-at="right" class="complete">
-      <div>{{ pageData.complete }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.complete" button-at="right" class="complete"/>
 
-    <k-can-edit v-model="pageData.stopCode" button-at="top-left" class="stop-code">
-      <div>{{ pageData.stopCode }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.stopCode" button-at="top-left" class="stop-code"/>
 
-    <k-can-edit v-model="pageData.whatFailed" button-at="right" class="what-failed">
-      <div>{{ pageData.whatFailed }}</div>
-    </k-can-edit>
+    <k-can-edit v-model="pageData.whatFailed" button-at="right" class="what-failed"/>
   </div>
 </template>
 <script setup lang="ts">

@@ -1,7 +1,9 @@
 <template>
   <div class="can-edit-box">
     <div class="content">
-      <slot></slot>
+      <slot>
+        <div class="can-edit-content">{{ value }}</div>
+      </slot>
     </div>
     <div class="can-edit">
       <div
@@ -12,7 +14,13 @@
         }"
       >
         <textarea v-model.lazy="value"></textarea>
-        <div v-if="props.tip" class="edit-tip">
+        <div
+          v-if="props.tip"
+          class="edit-tip"
+          :class="{
+            [`menu-at-${props.buttonAt}`]: true,
+          }"
+        >
           {{ $t(props.tip) }}
         </div>
       </div>
@@ -37,7 +45,7 @@ const value = defineModel({
 });
 const props = withDefaults(
   defineProps<{
-    buttonAt?: 'top-right' | 'right' | 'left' | 'top-left';
+    buttonAt?: 'top-right' | 'right' | 'left' | 'top-left' | 'bottom' | 'top';
     tip?: string;
   }>(),
   {
@@ -90,6 +98,10 @@ textarea {
   outline: var(--font-color) solid 1px;
   background-color: var(--font-color);
   color: var(--bg);
+  &.menu-at-top-left {
+    bottom: unset;
+    top: 100%;
+  }
 }
 .menu {
   position: absolute;
@@ -127,6 +139,18 @@ textarea {
   &.at-top-left {
     bottom: 100%;
     left: 0;
+  }
+  &.at-bottom {
+    top: 100%;
+    left: 50%;
+    margin-top: 0.5em;
+    transform: translate(-50%, 0);
+  }
+  &.at-top {
+    bottom: 100%;
+    left: 50%;
+    margin-bottom: 0.5em;
+    transform: translate(-50%, 0);
   }
 }
 </style>

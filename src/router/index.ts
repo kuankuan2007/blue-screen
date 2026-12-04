@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 import colors from '@/scripts/colors';
-
+import fonts from '@/scripts/fonts';
 export const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/windows10' },
   {
@@ -32,6 +32,19 @@ export const routes: RouteRecordRaw[] = [
       isStyleView: true,
       bgColor: colors.windows7.value,
       contentFont: 'customWindows7Like',
+    },
+  }, {
+    path: '/windows-longhorn',
+    component: () => import('@/views/StyleWindowsLonghorn.vue'),
+    meta: {
+      title: 'Windows Longhorn',
+      isStyleView: true,
+      bgColor: colors.windowsLonghorn.value,
+      contentFont: 'ibmVga16px',
+      visibleFontColors: {
+        dark: '#000000',
+        light: '#c3c3c3',
+      }
     },
   },
   {
