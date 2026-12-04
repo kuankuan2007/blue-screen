@@ -1,30 +1,26 @@
 <template>
   <div class="top">
-    <div class="tip">
-      <k-can-edit v-model="pageData.tip" button-at="right" />
+    <k-can-edit v-model="pageData.tip" button-at="right" class="bsod-tip">
       <div>{{ pageData.tip }}</div>
-    </div>
-    <div class="complete">
-      <k-can-edit v-model="pageData.complete" button-at="right" />
-      <div>{{ pageData.complete }}</div>
-    </div>
+    </k-can-edit>
 
-    <div class="stop-code">
-      <k-can-edit v-model="pageData.stopCode" button-at="top-left" />
+    <k-can-edit v-model="pageData.complete" button-at="right" class="complete">
+      <div>{{ pageData.complete }}</div>
+    </k-can-edit>
+
+    <k-can-edit v-model="pageData.stopCode" button-at="top-left" class="stop-code">
       <div>{{ pageData.stopCode }}</div>
-    </div>
-    <div class="what-failed">
-      <k-can-edit v-model="pageData.whatFailed" button-at="right" />
+    </k-can-edit>
+
+    <k-can-edit v-model="pageData.whatFailed" button-at="right" class="what-failed">
       <div>{{ pageData.whatFailed }}</div>
-    </div>
+    </k-can-edit>
   </div>
 </template>
 <script setup lang="ts">
 import { decodePageData } from '@/scripts/uitl';
 
-import kCanEdit from '@/components/canEdit.vue';
-import KMultiLineText from '@/components/multiLineText.vue';
-import QRCode from 'qrcode';
+import KCanEdit from '@/components/KCanEdit.vue';
 
 const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
 
@@ -51,8 +47,9 @@ onMounted(() => {
   align-items: center;
   font-size: min(1.8vw, 1.8vh);
   height: 100%;
+  width: 100%;
 
-  .tip {
+  .bsod-tip {
     margin-top: auto;
     font-size: min(1.6em, 8vw);
     position: relative;

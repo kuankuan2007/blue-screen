@@ -1,11 +1,12 @@
 <template>
-  <div class="multi-line-text">
-    <div class="paragraph" v-for="i of value.split('\n\n')" :key="i">{{ i }}</div>
-    <k-can-edit v-model="value" :button-at="buttonAt" tip="ui.multi-line-text-edit-tip" />
-  </div>
+  <k-can-edit v-model="value" :button-at="buttonAt" tip="ui.multi-line-text-edit-tip">
+    <div class="multi-line-text">
+      <div class="paragraph" v-for="i of value.split('\n\n')" :key="i">{{ i }}</div>
+    </div>
+  </k-can-edit>
 </template>
 <script setup lang="ts">
-import KCanEdit from './canEdit.vue';
+import KCanEdit from '@/components/KCanEdit.vue';
 const props = withDefaults(
   defineProps<{ buttonAt?: 'top-right' | 'right' | 'left' | 'top-left' }>(),
   {
@@ -19,7 +20,6 @@ const value = defineModel({
 </script>
 <style scoped lang="scss">
 .multi-line-text {
-  position: relative;
   display: flex;
   flex-direction: column;
   .paragraph {

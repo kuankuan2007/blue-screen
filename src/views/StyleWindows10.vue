@@ -1,19 +1,16 @@
 <template>
   <div class="top">
-    <div class="cry">
-      <k-can-edit v-model="pageData.cry" button-at="left" />
+    <k-can-edit v-model="pageData.cry" button-at="left" class="cry">
       <div>{{ pageData.cry }}</div>
-    </div>
-    <k-multi-line-text class="tip" v-model="pageData.tip" />
-    <div class="paragraph complete">
-      <k-can-edit v-model="pageData.complete" button-at="left" />
+    </k-can-edit>
+    <k-multi-line-text class="bsod-tip" v-model="pageData.tip" />
+    <k-can-edit v-model="pageData.complete" button-at="left" class="complete paragraph">
       <div>{{ pageData.complete }}</div>
-    </div>
+    </k-can-edit>
     <div class="more-info">
-      <div class="qrcode">
-        <k-can-edit v-model="pageData.qrCode" button-at="left" />
+      <k-can-edit v-model="pageData.qrCode" button-at="left" class="qrcode">
         <img :src="qrcodeData" alt="qrcode" />
-      </div>
+      </k-can-edit>
       <k-multi-line-text class="connetc-info" v-model="pageData.connectInfo" button-at="right" />
     </div>
   </div>
@@ -21,8 +18,8 @@
 <script setup lang="ts">
 import { decodePageData } from '@/scripts/uitl';
 
-import kCanEdit from '@/components/canEdit.vue';
-import KMultiLineText from '@/components/multiLineText.vue';
+import KCanEdit from '@/components/KCanEdit.vue';
+import KMultiLineText from '@/components/KMultiLineText.vue';
 import QRCode from 'qrcode';
 
 const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
@@ -59,14 +56,14 @@ onMounted(() => {
 .top {
   padding: 10em;
   font-size: min(1.8vw, 1.8vh);
-
+  width: 100%;
   .cry {
     margin: 0;
     font-size: min(20vh, 16vw);
     position: relative;
   }
 
-  .tip {
+  .bsod-tip {
     font-size: min(1.8em, 9vw);
     margin: 0;
     margin-top: 3vh;
@@ -100,12 +97,19 @@ onMounted(() => {
       }
     }
     .connetc-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      &:deep(p) {
-        margin: 0;
-        font-size: min(1.2em, 5vw);
+      &:deep(.content) {
+        height: 100%;
+
+        .multi-line-text {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          div {
+            margin: 0;
+            font-size: min(1.2em, 5vw);
+          }
+        }
       }
     }
   }

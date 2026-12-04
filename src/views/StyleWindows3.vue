@@ -1,23 +1,22 @@
 <template>
   <div class="top">
-    <div class="title">
-      <k-can-edit v-model="pageData.title" button-at="left" />
+    <k-can-edit v-model="pageData.title" button-at="left" class="title">
       <div class="title-text">{{ pageData.title }}</div>
-    </div>
+    </k-can-edit>
+
     <div class="content">
-      <div class="tip">
-        <k-can-edit v-model="pageData.tip" button-at="left" />
+
+      <k-can-edit v-model="pageData.tip" button-at="left" class="bsod-tip">
         <div>{{ pageData.tip }}</div>
-      </div>
-      <KTextList v-model="pageData.steps" button-at="left" />
+      </k-can-edit>
+
+      <k-text-list v-model="pageData.steps" button-at="left" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import kCanEdit from '@/components/canEdit.vue';
-import MultiLineText from '@/components/multiLineText.vue';
+import KCanEdit from '@/components/KCanEdit.vue';
 import KTextList from '@/components/KTextList.vue';
-import QRCode from 'qrcode';
 import { decodePageData } from '@/scripts/uitl';
 
 const props = defineProps<{ bgColor: string; fontColor: string; pageDataFromUrl?: string }>();
@@ -63,7 +62,7 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     row-gap: 2em;
-    .tip {
+    .bsod-tip {
       margin-left: 1.8em;
       position: relative;
     }

@@ -103,12 +103,12 @@
   />
 </template>
 <script setup lang="ts">
-import KIcon from './icon.vue';
-import KColorSetDialog from './colorSetDialog.vue';
-import KLanguageDialog from './languageDialog.vue';
+import KIcon from './KIcon.vue';
+import KColorSetDialog from './KColorSetDialog.vue';
+import KLanguageDialog from './KLanguageDialog.vue';
 import KFontDialog from './KFontDialog.vue';
 import { getVisibleColor } from '@/scripts/uitl';
-import KCheckBox from './checkBox.vue';
+import KCheckBox from './KCheckBox.vue';
 import { RouterLink } from 'vue-router';
 import colors from '@/scripts/colors';
 import { routes } from '@/router';
@@ -198,7 +198,7 @@ const contentFont = defineModel('contentFont', {
 });
 
 watchEffect(() => {
-  bgColor.value;
+  void bgColor.value;
   if (autoFontColor.value) {
     fontColor.value = getVisibleColor(bgColor.value).hex();
   }

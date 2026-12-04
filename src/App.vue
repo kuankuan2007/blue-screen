@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
 import Color from 'color';
-import KMenu from './components/menu.vue';
+import KMenu from '@/components/KMenu.vue';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { getVisibleColor, copyText } from './scripts/uitl';
 import { router } from './router';

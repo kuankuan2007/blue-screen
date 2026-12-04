@@ -4,8 +4,8 @@
   </div>
 </template>
 <script setup lang="ts">
-import kCanEdit from '@/components/canEdit.vue';
-import KMultiLineText from '@/components/multiLineText.vue';
+import KCanEdit from '@/components/KCanEdit.vue';
+import KMultiLineText from '@/components/KMultiLineText.vue';
 import QRCode from 'qrcode';
 import { decodePageData } from '@/scripts/uitl';
 
@@ -45,7 +45,7 @@ onMounted(() => {
   box-sizing: border-box;
   row-gap: 2em;
 
-  .content {
+  .content:deep(.multi-line-text) {
     row-gap: 2em;
   }
 }

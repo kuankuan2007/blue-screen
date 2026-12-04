@@ -143,9 +143,9 @@
 </template>
 <script setup lang="ts">
 import Color from 'color';
-import KIcon from './icon.vue';
+import KIcon from './KIcon.vue';
 import { getVisibleColor } from '@/scripts/uitl';
-import KDialog from './dialog.vue';
+import KDialog from './KDialog.vue';
 const honDrag = ref(false);
 const slonDrag = ref(false);
 const hColor = ref<HTMLDivElement>();
@@ -213,13 +213,15 @@ function rangeIn(min: number, value: number, max: number) {
   return Math.min(Math.max(min, value), max);
 }
 function setH(e: { pageY: number; pageX: number }) {
-  const rect = hColor.value?.getBoundingClientRect()!;
+  const rect = hColor.value?.getBoundingClientRect();
+  if (!rect) return;
   if (honDrag.value) {
     hsv.h = rangeIn(0, ((e.pageY - rect.top) / rect.height) * 360, 360);
   }
 }
 function setSL(e: { pageY: number; pageX: number }) {
-  const rect = slCanvas.value?.getBoundingClientRect()!;
+  const rect = slCanvas.value?.getBoundingClientRect();
+  if (!rect) return;
   if (slonDrag.value) {
     hsv.s = rangeIn(0, ((e.pageX - rect.left) / rect.width) * 100, 100);
     hsv.v = rangeIn(0, 100 - ((e.pageY - rect.top) / rect.height) * 100, 100);

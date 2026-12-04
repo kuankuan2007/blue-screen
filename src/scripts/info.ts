@@ -1,4 +1,4 @@
-import KInfoDialog from '@/components/infoDialog.vue';
+import KInfoDialog from '@/components/KInfoDialog.vue';
 import i18nInstance from '@/i18n';
 
 export function showInfoDialog(

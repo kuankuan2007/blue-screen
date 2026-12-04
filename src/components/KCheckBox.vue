@@ -12,7 +12,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import KIcon from './icon.vue';
+import KIcon from './KIcon.vue';
 const value = defineModel({ required: true, type: Boolean });
 </script>
 

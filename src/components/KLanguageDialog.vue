@@ -20,8 +20,8 @@
   </k-dialog>
 </template>
 <script setup lang="ts">
-import KDialog from './dialog.vue';
-import KIcon from './icon.vue';
+import KDialog from './KDialog.vue';
+import KIcon from './KIcon.vue';
 import i18nInstance from '@/i18n/index';
 const dialog = useTemplateRef('dialog');
 function open() {
